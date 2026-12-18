@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.9, line width=0.6pt]
+  % face f
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
+  \coordinate (C) at (2.4,3.6);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node at (1.0,2.3) {$f$};
+
+  % visible region V_f (shaded, two components)
+  \fill[blue!20, draw=blue!70!black]
+    (3.1,0) -- (5,0) -- (4.05,1.31) -- (3.6,0.9) -- (3.3,1.4) -- (2.3,0.7) -- cycle;
+  \fill[blue!20, draw=blue!70!black]
+    (3.0,2.3) -- (3.3,2.05) -- (3.1,2.5) -- cycle;
+  \node[blue!50!black] at (4.25,0.35) {$V_f$};
+
+  % source t outside f and a shortest path entering at q*
+  \coordinate (t) at (-1.6,1.9);
+  \coordinate (v) at (-0.6,1.0);
+  \coordinate (q) at (0.98,1.47);
+  \coordinate (p) at (2.3,0.7);
+  \draw[red!80!black, thick] (t) -- (v) -- (q);
+  \draw[red!80!black, thick, dashed] (q) -- (p);
+  \fill (t) circle (1.5pt) node[above left] {$t$};
+  \fill (v) circle (1.2pt);
+  \fill (q) circle (1.5pt) node[above left] {$q^*$};
+  \fill (p) circle (1.5pt) node[below] {$p^*$};
+\end{tikzpicture}

@@ -1,0 +1,316 @@
+\section{Pair visibility for a single mover}
+\label{sect:single-mover}
+
+Throughout this section, $s$ and $t$ are fixed points on $\T$, $V$
+denotes the visibility region of $s$, and $d(p)$ denotes the geodesic
+(shortest-path) distance on $\T$ from $t$ to a point $p\in\T$.  We
+assume that every face of $\T$ is a triangle (any terrain can be
+triangulated without changing its complexity asymptotically), and we
+treat $V$ as a closed set, i.e., points seen by a grazing line of
+sight count as visible.  Our goal is to compute
+\[
+  d^* \;=\; \min_{p\in V} d(p),
+\]
+together with a point $p^*\in V$ with $d(p^*)=d^*$ and a shortest path
+from $t$ to $p^*$.  The minimum exists because $V$ is compact and $d$ is
+continuous (indeed $1$-Lipschitz).  If $t\in V$ then $d^*=0$, so the
+interesting case is $t\notin V$.
+
+For a face $f$ of $\T$ let $V_f = V\cap f$ be the visible part of $f$ and
+let
+\[
+  d^*_f \;=\; \min_{p\in V_f} d(p),
+\]
+with $d^*_f=\infty$ if $V_f=\emptyset$.  Clearly $d^* = \min_f d^*_f$,
+so it suffices to compute $d^*_f$ for every face $f$.
+
+A natural approach is to overlay $V_f$ with the shortest path
+subdivision of $f$ and to examine every cell of the overlay.  This has
+two drawbacks.  First, the overlay can have quadratic complexity inside
+a single face, since a zig-zagging boundary of $V_f$ may cross many
+cells of the subdivision many times (see Figure~\ref{fig:worst-case}).
+Second, the cells of the shortest path subdivision are not polygons:
+two cells whose sources are unfolded to the points $\sigma$ and
+$\sigma'$ in the plane of $f$, with additive weights $w$ and $w'$, are
+separated by the curve $|p\sigma|+w = |p\sigma'|+w'$, which is a branch
+of a hyperbola.  We avoid both difficulties by showing that the
+interior of $f$ plays no role: $d^*_f$ is determined by the values of
+$d$ on the \emph{boundary} of $f$ together with the polygon $V_f$.
+
+\begin{figure}[t]
+    \centering
+    \input{images/worst_case}
+    \caption{The boundary of $V_f$ may cross the shortest path subdivision of $f$ many times.}
+    \label{fig:worst-case}
+\end{figure}
+
+\subsection{Reduction to the boundary of a face}
+
+For a point $q$ in the plane of $f$, let
+\[
+  \delta_f(q) \;=\; \min_{p\in V_f} |qp|
+\]
+be the Euclidean distance (in the plane of $f$) from $q$ to $V_f$.
+
+\begin{lemma}\label{lemma:boundary}
+  Let $f$ be a face of $\T$.
+  \begin{enumerate}
+    \item If $t\in f$, then $d(p)=|tp|$ for every $p\in f$.
+    \item If $t\notin f$, then for every $p\in f$,
+    \[
+      d(p) \;=\; \min_{q\in\partial f}\bigl(d(q)+|qp|\bigr).
+    \]
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  Any path between two points has length at least the Euclidean
+  distance between them in $\mathbb{R}^3$.  For two points of the
+  (planar) face $f$, this is their distance in the plane of $f$, and it
+  is realized by the segment joining them, which lies in $f$ because
+  $f$ is convex.  This proves~1.
+
+  For~2, the inequality ``$\le$'' holds because for every
+  $q\in\partial f$, a shortest path from $t$ to $q$ followed by the
+  segment $\overline{qp}\subseteq f$ is a path from $t$ to $p$ of length
+  $d(q)+|qp|$.
+  For ``$\ge$'', let $\pi$ be a shortest path from $t$ to $p$.  Since
+  $t\notin f$, $p\in f$, and $\pi$ is connected, $\pi$ contains a point
+  $q\in\partial f$.  The part of $\pi$ from $t$ to $q$ is a shortest
+  path to $q$, hence has length $d(q)$, and the part from $q$ to $p$
+  has length at least $|qp|$.  Therefore $d(p)\ge d(q)+|qp|$.
+\end{proof}
+
+Exchanging the two minima gives the following characterization.
+
+\begin{cor}\label{cor:boundary}
+  Let $f$ be a face of $\T$ with $V_f\neq\emptyset$.
+  \begin{enumerate}
+    \item If $t\in f$, then $d^*_f=\delta_f(t)$.
+    \item If $t\notin f$, then
+    \[
+      d^*_f \;=\; \min_{q\in\partial f}\bigl(d(q)+\delta_f(q)\bigr).
+    \]
+    Moreover, if $q^*$ attains this minimum and $p^*$ is a point of
+    $V_f$ closest to $q^*$, then $d(p^*)=d^*_f$, and a shortest path
+    from $t$ to $q^*$ followed by the segment $\overline{q^*p^*}$ is a
+    shortest path from $t$ to $p^*$.
+  \end{enumerate}
+\end{cor}
+\begin{proof}
+  Part~1 follows directly from Lemma~\ref{lemma:boundary}(1).  For
+  part~2, by Lemma~\ref{lemma:boundary}(2),
+  \begin{align*}
+    d^*_f
+    &= \min_{p\in V_f}\min_{q\in\partial f}\bigl(d(q)+|qp|\bigr)\\
+    &= \min_{q\in\partial f}\Bigl(d(q)+\min_{p\in V_f}|qp|\Bigr)\\
+    &= \min_{q\in\partial f}\bigl(d(q)+\delta_f(q)\bigr).
+  \end{align*}
+  All minima are attained since $\partial f$ and $V_f$ are compact and
+  the functions involved are continuous.  For $q^*$ and $p^*$ as in the
+  statement, the path described has length
+  $d(q^*)+|q^*p^*| = d(q^*)+\delta_f(q^*) = d^*_f \le d(p^*)$, so it is
+  a shortest path to $p^*$ and $d(p^*)=d^*_f$.
+\end{proof}
+
+Note that Corollary~\ref{cor:boundary} covers the case in which the
+optimal point lies on $\partial f$ itself (then $q^*=p^*$ and
+$\delta_f(q^*)=0$), as well as the case in which it lies in the
+interior of $f$.  See Figure~\ref{fig:boundary-reduction}.
+
+\begin{figure}[t]
+    \centering
+    \input{images/boundary_reduction}
+    \caption{A shortest path from $t$ to the visible region $V_f$ (shaded)
+      enters $f$ at a point $q^*\in\partial f$ and then follows the
+      segment from $q^*$ to a closest point $p^*$ of $V_f$.}
+    \label{fig:boundary-reduction}
+\end{figure}
+
+\subsection{The two functions on an edge}
+
+By Corollary~\ref{cor:boundary}, computing $d^*_f$ amounts to
+minimizing $d(q)+\delta_f(q)$ over each of the three edges of $f$.  We
+now describe both functions on a single edge $e$ of $f$.  We
+parameterize $e$ by arc length, writing $q(x)$ for the point of $e$ at
+distance $x\in[0,|e|]$ from a fixed endpoint of $e$.
+
+\paragraph{The geodesic distance on an edge.}
+The continuous Dijkstra algorithm of Mitchell, Mount, and
+Papadimitriou~\cite{mmp1987(shortest_path)} computes, in
+$O(n^2\log n)$ time, a subdivision of every edge of $\T$ into
+\emph{intervals of optimality}: for all points of one interval, the
+shortest paths from $t$ pass through the same sequence of vertices and
+edges.  Hence every edge $e$ of $\T$ is partitioned into
+intervals $I_{e,1},\dots,I_{e,r_e}$ such that on each interval
+$I_{e,j}$,
+\begin{equation}\label{eq:edge-distance}
+  d(q(x)) \;=\; \sqrt{(x-a_j)^2+h_j^2}\;+\;w_j ,
+\end{equation}
+where $w_j\ge 0$ is the geodesic distance from $t$ to the last vertex
+of $\T$ visited by the shortest paths to the points of $I_{e,j}$ (or
+$w_j=0$ if these paths visit no vertex), and $(a_j,h_j)$ describes the
+position of that vertex (or of $t$) after unfolding into a plane
+containing $e$.  The right-hand side does not depend on which of the
+two faces incident to $e$ is used for the unfolding, since rotating
+about the line through $e$ preserves distances to points of $e$.  The
+total number of intervals over all edges is
+$\sum_e r_e = O(n^2)$~\cite{mmp1987(shortest_path)}.
+The algorithm of Chen and Han~\cite{Chen1996(shortest_path_2)}
+computes shortest paths in $O(n^2)$ time, but we do not know whether
+the intervals~\eqref{eq:edge-distance} can be extracted from its
+output within the same time bound, so we use the algorithm
+of~\cite{mmp1987(shortest_path)}.
+
+\paragraph{The distance to the visible region on an edge.}
+The region $V_f$ is a (possibly disconnected) polygonal region in $f$:
+its boundary consists of pieces of edges of $f$ and of pieces of the
+central projections from $s$ of edges of $\T$ onto the plane of $f$,
+and both kinds of pieces are straight segments.  We compute the visibility map of $\T$ as seen from $s$ using the
+algorithm of Katz, Overmars, and Sharir~\cite{KatzOS92hidden}, which
+runs in $O((n\alpha(n)+k)\log n)$ time for a polyhedral terrain viewed
+from a fixed point, where $k$ is the complexity of the map.  (The
+algorithm of Reif and Sen~\cite{rs88(hidden_surface_removal)} assumes
+that the viewer is at infinity, so it does not apply directly.)
+% TODO: Katz et al. state their result for a viewpoint lying above the
+% terrain; check that it also applies when s lies on the terrain.
+Each cell of the visibility map is the image, under the central
+projection from $s$, of a polygonal part of a single face; restricted to
+the plane of that face, this projection is a projective transformation,
+which maps segments to segments.  Hence we can map the cells back to
+obtain $V_f$ in the plane of $f$, in time linear in its size.  Let $m_f$ be the number of vertices of
+$V_f$.  The visibility map has total complexity $O(n+k)$, so
+$\sum_f m_f = O(n+k)$.
+
+Note that $V_f$ need not be simply connected: it may consist of
+several components, may have holes, and may contain degenerate parts
+of zero area (segments or isolated points, e.g., under grazing lines of
+sight).  None of this matters below, because we only use the vertices
+and edges of $V_f$ as sites.  Consider the Voronoi diagram
+$\mathrm{Vor}_f$ of the vertices and the (relatively open) edges of
+$V_f$, computed in the whole plane of $f$.  It has complexity $O(m_f)$ and its edges are line segments and
+parabolic arcs; it can be computed in $O(m_f\log m_f)$
+time~\cite{Fortune87voronoi}.  For a point $q\notin V_f$, the closest point of $V_f$ to $q$ lies on
+the boundary of $V_f$, so $\delta_f(q)$ is the distance from $q$ to
+the site whose cell contains $q$; for $q\in V_f$ we have
+$\delta_f(q)=0$.  Thus the parts of $\mathrm{Vor}_f$ inside $V_f$ are simply ignored,
+and holes need no special handling.  A line meets each edge of
+$\mathrm{Vor}_f$ at most twice, and it meets each edge of $V_f$ at most once
+unless it contains it.  Hence the edge $e$ is partitioned into $O(m_f)$
+intervals, which can be found by walking along $e$ through
+$\mathrm{Vor}_f$ in $O(m_f)$ time, such that on each interval
+$\delta_f(q(x))$ is of one of the following three forms:
+\begin{equation}\label{eq:edge-vis}
+  0, \qquad
+  \sqrt{(x-b)^2+k^2}, \qquad\text{or}\qquad
+  \alpha x + \beta ,
+\end{equation}
+corresponding, respectively, to $q(x)\in V_f$, to $q(x)$ being closest
+to a vertex of $V_f$, and to $q(x)$ being closest to the interior of an
+edge of $V_f$ (the distance to a line, which does not change sign on
+the interval).
+
+\subsection{The algorithm}
+
+The algorithm consists of a preprocessing phase followed by an
+independent computation for each face.
+
+\paragraph{Preprocessing.}
+\begin{enumerate}
+  \item Compute the visibility map of $s$ using the algorithm of Katz,
+  Overmars, and Sharir~\cite{KatzOS92hidden}, and extract $V_f$ for every
+  face $f$.
+  \item Compute the shortest path structure from $t$ using the algorithm
+  of Mitchell, Mount, and Papadimitriou~\cite{mmp1987(shortest_path)},
+  and extract the intervals~\eqref{eq:edge-distance} on every edge.
+\end{enumerate}
+
+\paragraph{Processing a face.}
+Let $f$ be a face with $V_f\neq\emptyset$.  If $t\in f$ (including the
+case $t\in\partial f$), we output $d^*_f=\delta_f(t)$.  If $t\in V_f$,
+this is $0$ with $p^*=t$; otherwise we compute the distance from $t$ to
+each edge of $V_f$ in $O(m_f)$ time and let $p^*$ be a closest point,
+which lies on the boundary of $V_f$.  By Lemma~\ref{lemma:boundary}(1),
+the shortest path from $t$ to $p^*$ is the segment
+$\overline{tp^*}\subseteq f$.
+Otherwise, we process each edge $e$ of $f$ as follows.
+\begin{enumerate}
+  \item Compute the $O(m_f)$ intervals~\eqref{eq:edge-vis} of
+  $\delta_f$ on $e$, as described above.
+  \item Merge them with the $r_e$ intervals~\eqref{eq:edge-distance}
+  of $d$ on $e$, obtaining $O(r_e+m_f)$ intervals on each of which both
+  functions are given by a single formula.
+  \item On each merged interval $J$, minimize the function
+  $F(x)=d(q(x))+\delta_f(q(x))$.  Each of the two terms is a convex
+  function of $x$ on $J$, so $F$ is convex on $J$, and its minimum on
+  $J$ is attained either at an endpoint of $J$ or at a zero of $F'$.
+  In each of the three cases of~\eqref{eq:edge-vis}, the minimizer
+  has a closed form, so the minimum is found in $O(1)$ time:
+  \begin{itemize}
+    \item if $\delta_f(q(x))=0$, the minimizer of $F$ on the line is
+    $x=a_j$;
+    \item if $\delta_f(q(x))=\sqrt{(x-b)^2+k^2}$, then $F(x)-w_j$ is
+    the sum of the distances from $q(x)$ to the two points $(a_j,|h_j|)$ and
+    $(b,-|k|)$, which lie on opposite sides of the line through $e$, so by the
+    reflection principle the minimizer is $x = a_j + (b-a_j)\,|h_j|/(|h_j|+|k|)$
+    (any point between $a_j$ and $b$ if $h_j=k=0$);
+    \item if $\delta_f(q(x))=\alpha x+\beta$, then $F'(x)=0$ reads
+    $(x-a_j)/\sqrt{(x-a_j)^2+h_j^2}=-\alpha$.  If $|\alpha|\ge 1$, then
+    $F$ is monotone and has no interior minimizer.  If $|\alpha|<1$,
+    the minimizer is $x=a_j-\alpha|h_j|/\sqrt{1-\alpha^2}$ (which is
+    the kink $x=a_j$ when $h_j=0$).
+  \end{itemize}
+  Since $F$ is convex, its minimum on $J$ is attained at this
+  minimizer if it exists and lies in $J$, and otherwise at an endpoint
+  of $J$ (the one closest to the minimizer, if it exists).
+\end{enumerate}
+We output $d^*_f$, the smallest value found over the three edges,
+together with the corresponding point $q^*$, and the closest point
+$p^*$ of $V_f$ to $q^*$, which is read off from the Voronoi site of
+the interval containing $q^*$.  Finally, $d^*$ is the minimum of
+$d^*_f$ over all faces, and a shortest path realizing it is obtained,
+by Corollary~\ref{cor:boundary}, from a shortest path from $t$ to $q^*$
+(reported by the shortest path structure) followed by the segment
+$\overline{q^*p^*}$.
+
+\subsection{Correctness and running time}
+
+\begin{theorem}\label{thm:main}
+  Given a terrain $\T$ with $n$ vertices and two points $s,t\in\T$,
+  the minimum geodesic distance $d^*$ from $t$ to the visibility region
+  of $s$, together with a point $p^*$ of the visibility region and a
+  shortest path from $t$ to $p^*$ of length $d^*$, can be computed in
+  time
+  \[
+    O\bigl(n^2\log n + k\log n\bigr) = O(n^2\log n),
+  \]
+  where $k=O(n^2)$ is the complexity of the visibility map of $s$.
+\end{theorem}
+\begin{proof}
+  Correctness follows from $d^*=\min_f d^*_f$, from
+  Corollary~\ref{cor:boundary}, and from the fact that the merged
+  intervals on the three edges of $f$ cover $\partial f$, with
+  $d(q)+\delta_f(q)$ minimized exactly on each of them.
+
+  For the running time, the preprocessing takes
+  $O((n\alpha(n)+k)\log n)$ time for the visibility
+  map~\cite{KatzOS92hidden} and $O(n^2\log n)$ time for the shortest
+  path structure~\cite{mmp1987(shortest_path)}.  Processing a face $f$ takes $O(m_f\log m_f)$ time to
+  build $\mathrm{Vor}_f$ and $O(m_f + r_e)$ time for each of its three
+  edges $e$.  Since each edge of $\T$ is incident to at most two faces,
+  the total over all faces is
+  \[
+    O\Bigl(\sum_f m_f\log m_f + \sum_e r_e\Bigr)
+    = O\bigl((n+k)\log n + n^2\bigr),
+  \]
+  using $\sum_f m_f=O(n+k)$, $m_f = O(n+k)$, $\log(n+k) = O(\log n)$
+  (as $k=O(n^2)$), and $\sum_e r_e = O(n^2)$.  Adding the
+  preprocessing time gives the bound.
+\end{proof}
+
+The running time is dominated by the computation of the shortest
+path structure.  If the visibility map and the intervals of
+optimality on the edges are given, the remaining computation takes
+$O(n^2+(n+k)\log n)$ time.  If the intervals~\eqref{eq:edge-distance}
+could be obtained in $O(n^2)$ time, e.g., from the algorithm of Chen and
+Han~\cite{Chen1996(shortest_path_2)}, the total running time would
+become $O(n^2 + (n\alpha(n)+k)\log n)$.

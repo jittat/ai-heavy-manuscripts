@@ -1,0 +1,280 @@
+@article{mmp1987(shortest_path),
+author = {Mitchell, Joseph S. B. and Mount, David M. and Papadimitriou, Christos H.},
+title = {The Discrete Geodesic Problem},
+journal = {SIAM Journal on Computing},
+volume = {16},
+number = {4},
+pages = {647-668},
+year = {1987},
+doi = {10.1137/0216045},
+URL = { https://doi.org/10.1137/0216045 },
+eprint = { https://doi.org/10.1137/0216045 }
+}
+
+@article{Chen1996(shortest_path_2),
+author = {CHEN, JINDONG and HAN, YIJIE},
+title = {SHORTEST PATHS ON A POLYHEDRON, Part I: COMPUTING SHORTEST PATHS},
+journal = {International Journal of Computational Geometry \& Applications},
+volume = {06},
+number = {02},
+pages = {127-144},
+year = {1996},
+doi = {10.1142/S0218195996000095},
+URL = { https://doi.org/10.1142/S0218195996000095 },
+eprint = { https://doi.org/10.1142/S0218195996000095 },
+abstract = { We present an algorithm for determining the shortest path between any two points along the surface of a polyhedron which need not be convex. This algorithm also computes for any source point on the surface of a polyhedron the inward layout and the subdivision of the polyhedron which can be used for processing queries of shortest paths between the source point and any destination point. Our algorithm uses a new approach which deviates from the conventional “continuous Dijkstra” technique. Our algorithm has time complexity O(n2) and space complexity Θ(n). }
+}
+
+
+@article{COLE1989(ray_shooting_data_structure),
+title = "Visibility problems for polyhedral terrains",
+journal = "Journal of Symbolic Computation",
+volume = "7",
+number = "1",
+pages = "11 - 30",
+year = "1989",
+issn = "0747-7171",
+doi = "https://doi.org/10.1016/S0747-7171(89)80003-3",
+url = "http://www.sciencedirect.com/science/article/pii/S0747717189800033",
+author = "Richard Cole and Micha Sharir",
+abstract = "In this paper we study several problems concerning the visibility of a polyhedral terrain σ from a point (or several points) lying above it. Our results are: (1) For a fixed point a, one can preproeess a in time O(nα(n) log n), to produce a data structure of size O(nα(n) log n), which supports fast ray shooting queries, where each such query asks for the point on σ that is visible from a in a specified direction. Here n is the number of faces of σ and α(n) is the extremely slowly growing functional inverse of Ackermann's function. (2) If the viewing point a can vary along a fixed vertical line L, then the entire visibility structure of σ from L is of combinatorial complexity O(nλ4(n)), where λ4(n) is the maximal length of an (n, 4) Davenport-Sehinzel sequence, and is nearly linear in n, and where the visibility structure in question is the decomposition of L x S2 into maximal connected regions, such that for each such region R, all points (a, u)∈ R are such that the ray from a ∈ L in direction u ∈ S2 first intersects σ at a point on the same face of σ. Furthermore, we present an O(nλ4(n)log n)-time algorithm that preprocesses L and σ into a data-structure of size O(nλ4(n)) which supports O(log2n) time ray shooting queries. (3) Concerning the results in (2) we show that (i) if L is not vertical, then the resulting visibility structure can be of size Ω(n3); (ii) there exist a vertical line L and a polyhedral terrain a with n faces, for which the resulting visibility structure is of size Ω(n2α(n)). (4) Finally, we consider the problem of placing on the surface σ one or several viewing points which collectively cover the entire surface (i.e. each point on σ is visible from at least one of these viewing “stations”). We show (i) in the case of a single viewing station, one can determine in time O(n log n) whether such a station exists, and if so, produce such a point; (ii) the problem of finding the smallest number of points on σ that can collectively see the entire surface σ is NP-hard."
+}
+
+@article{AHN2019(quickest_pair_visibility),
+title = "On Romeo and Juliet problems: Minimizing distance-to-sight",
+journal = "Computational Geometry",
+volume = "84",
+pages = "12 - 21",
+year = "2019",
+note = "Special Issue on the 34th European Workshop on Computational Geometry",
+issn = "0925-7721",
+doi = "https://doi.org/10.1016/j.comgeo.2019.07.003",
+url = "http://www.sciencedirect.com/science/article/pii/S0925772119301026",
+author = "Hee-Kap Ahn and Eunjin Oh and Lena Schlipf and Fabian Stehn and Darren Strash",
+keywords = "Visibility polygon, Shortest path, Watchman problems",
+abstract = "We introduce a variant of the watchman route problem, which we call the quickest pair-visibility problem. Given two persons standing at points s and t in a simple polygon P with no holes, we want to minimize the distance they travel in order to see each other in P. We solve two variants of this problem, one minimizing the longer distance the two persons travel (min-max) and one minimizing the total travel distance (min-sum), optimally in linear time. We also consider a query version of this problem for the min-max variant. We can preprocess a simple n-gon in linear time so that the minimum of the longer distance the two persons travel can be computed in O(log2⁡n) time for any two query positions s,t where the two persons start."
+}
+
+@Article{Bern1994(improved_ray_shooting),
+author={Bern, Marshall
+and Dobkin, David
+and Eppstein, David
+and Grossman, Robert},
+title={Visibility with a moving point of view},
+journal={Algorithmica},
+year={1994},
+month={Apr},
+day={01},
+volume={11},
+number={4},
+pages={360-378},
+abstract={We investigate three-dimensional visibility problems in which the viewing position moves along a straight flightpath. Specifically we focus on two problems: determining the points along the flightpath at which the topology of the viewed scene changes, and answering ray-shooting queries for rays with origin on the flightpath. Three progressively more specialized problems are considered: general scenes, terrains, and terrains with vertical flightpaths.},
+issn={1432-0541},
+doi={10.1007/BF01187019},
+url={https://doi.org/10.1007/BF01187019}
+}
+
+@inproceedings{rs88(hidden_surface_removal),
+author = {Reif, J. H. and Sen, S.},
+title = {An Efficient Output-Sensitive Hidden Surface Removal Algorithm and Its Parallelization},
+year = {1988},
+isbn = {0897912705},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/73393.73413},
+doi = {10.1145/73393.73413},
+booktitle = {Proceedings of the Fourth Annual Symposium on Computational Geometry},
+pages = {193–200},
+numpages = {8},
+location = {Urbana-Champaign, Illinois, USA},
+series = {SCG ’88}
+}
+
+@incollection{ORourke04vissurvey,
+  author    = {Joseph O'Rourke},
+  title     = {Visibility},
+  booktitle = {Handbook of Discrete and Computational Geometry, Second Edition},
+  pages     = {643--663},
+  year      = {2004}
+}
+
+@book{BergCKO08compgeobook,
+  author    = {Mark de Berg and
+               Otfried Cheong and
+               Marc J. van Kreveld and
+               Mark H. Overmars},
+  title     = {Computational geometry: algorithms and applications, 3rd Edition},
+  publisher = {Springer},
+  year      = {2008},
+  isbn      = {9783540779735}
+}
+
+@article{ChazelleG89visibility,
+  author    = {Bernard Chazelle and
+               Leonidas J. Guibas},
+  title     = {Visibility and Intersection Problems in Plane Geometry},
+  journal   = {Discrete {\&} Computational Geometry},
+  volume    = {4},
+  pages     = {551--581},
+  year      = {1989},
+  url       = {https://doi.org/10.1007/BF02187747},
+  doi       = {10.1007/BF02187747},
+  timestamp = {Tue, 26 Jun 2018 14:09:56 +0200},
+  biburl    = {https://dblp.org/rec/journals/dcg/ChazelleG89.bib},
+  bibsource = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{CHIN198839,
+title = "Optimum watchman routes",
+journal = "Information Processing Letters",
+volume = "28",
+number = "1",
+pages = "39 - 44",
+year = "1988",
+issn = "0020-0190",
+doi = "https://doi.org/10.1016/0020-0190(88)90141-X",
+url = "http://www.sciencedirect.com/science/article/pii/002001908890141X",
+author = "Wei-pang Chin and Simeon Ntafos"
+}
+
+@inproceedings{Mitchell13,
+author = {Mitchell, Joseph S. B.},
+title = {Approximating Watchman Routes},
+year = {2013},
+isbn = {9781611972511},
+publisher = {Society for Industrial and Applied Mathematics},
+address = {USA},
+booktitle = {Proceedings of the Twenty-Fourth Annual ACM-SIAM Symposium on Discrete Algorithms},
+pages = {844–855},
+numpages = {12},
+location = {New Orleans, Louisiana},
+series = {SODA ’13}
+}
+
+@article{CarlssonJN99,
+  author    = {Svante Carlsson and
+               H{\aa}kan Jonsson and
+               Bengt J. Nilsson},
+  title     = {Finding the Shortest Watchman Route in a Simple Polygon},
+  journal   = {Discrete {\&} Computational Geometry},
+  volume    = {22},
+  number    = {3},
+  pages     = {377--402},
+  year      = {1999},
+  doi       = {10.1007/PL00009467}
+}
+
+@article{McKenna87(hidden),
+author = {McKenna, Michael},
+title = {Worst-Case Optimal Hidden-Surface Removal},
+year = {1987},
+issue_date = {Jan. 1987},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {6},
+number = {1},
+issn = {0730-0301},
+url = {https://doi.org/10.1145/27625.27627},
+doi = {10.1145/27625.27627},
+journal = {ACM Trans. Graph.},
+month = jan,
+pages = {19–28},
+numpages = {10}
+}
+
+@inproceedings{Devai86(hidden),
+author = {Devai, F},
+title = {Quadratic Bounds for Hidden Line Elimination},
+year = {1986},
+isbn = {0897911946},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/10515.10544},
+doi = {10.1145/10515.10544},
+booktitle = {Proceedings of the Second Annual Symposium on Computational Geometry},
+pages = {269–275},
+numpages = {7},
+location = {Yorktown Heights, New York, USA},
+series = {SCG ’86}
+}
+
+  
+
+
+
+
+@article{Fortune87voronoi,
+  author  = {Steven Fortune},
+  title   = {A sweepline algorithm for {V}oronoi diagrams},
+  journal = {Algorithmica},
+  volume  = {2},
+  pages   = {153--174},
+  year    = {1987}
+}
+
+@article{KhosraviG06pointvisible,
+  author  = {Ramtin Khosravi and Mohammad Ghodsi},
+  title   = {Shortest paths with single-point visibility constraint},
+  journal = {Scientia Iranica},
+  volume  = {13},
+  number  = {1},
+  pages   = {25--32},
+  year    = {2006}
+}
+
+@inproceedings{KhosraviGT00pointvisible,
+  author    = {Ramtin Khosravi and Mohammad Ghodsi and Mana Taghdiri},
+  title     = {Shortest point-visible paths on polyhedral surfaces},
+  booktitle = {Proceedings of the 10th International Conference on Computing and Information (ICCI 2000)},
+  address   = {Kuwait},
+  year      = {2000}
+}
+
+@article{ArkinEKMPRST16quickest,
+  author  = {Esther M. Arkin and Alon Efrat and Christian Knauer and Joseph S. B. Mitchell and Valentin Polishchuk and G{\"u}nter Rote and Lena Schlipf and Topi Talvitie},
+  title   = {Shortest path to a segment and quickest visibility queries},
+  journal = {Journal of Computational Geometry},
+  volume  = {7},
+  number  = {2},
+  pages   = {77--100},
+  year    = {2016},
+  note    = {Preliminary version in SoCG 2015}
+}
+
+@inproceedings{Wang17quickest,
+  author    = {Haitao Wang},
+  title     = {Quickest visibility queries in polygonal domains},
+  booktitle = {33rd International Symposium on Computational Geometry (SoCG 2017)},
+  series    = {LIPIcs},
+  volume    = {77},
+  pages     = {61:1--61:16},
+  year      = {2017},
+  note      = {Journal version in Discrete \& Computational Geometry 62(2):374--432, 2019}
+}
+
+@inproceedings{WyntersM93rendezvous,
+  author    = {Erik L. Wynters and Joseph S. B. Mitchell},
+  title     = {Shortest paths for a two-robot rendez-vous},
+  booktitle = {Proceedings of the 5th Canadian Conference on Computational Geometry (CCCG 1993)},
+  pages     = {216--221},
+  year      = {1993}
+}
+
+@inproceedings{Oh18distancetosight,
+  author    = {Eunjin Oh},
+  title     = {Minimizing distance-to-sight in polygonal domains},
+  booktitle = {29th International Symposium on Algorithms and Computation (ISAAC 2018)},
+  series    = {LIPIcs},
+  volume    = {123},
+  pages     = {59:1--59:12},
+  year      = {2018}
+}
+
+@article{KatzOS92hidden,
+  author  = {Matthew J. Katz and Mark H. Overmars and Micha Sharir},
+  title   = {Efficient hidden surface removal for objects with small union size},
+  journal = {Computational Geometry: Theory and Applications},
+  volume  = {2},
+  pages   = {223--234},
+  year    = {1992}
+}

@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,amssymb,amsmath,amsthm}
+
+\usepackage{silence}
+\WarningFilter{caption}{Unknown document class}
+\usepackage{tikz}
+\usepackage[justification=centering]{caption}
+% \usepackage{subcaption}
+\usepackage[caption=false]{subfig}
+
+\usepackage{physics}
+\usepackage{mathdots}
+\usepackage{yhmath}
+\usepackage{cancel}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usetikzlibrary{fadings}
+\usetikzlibrary{patterns}
+\usetikzlibrary{shadows.blur}
+\usetikzlibrary{shapes}
+
+
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\makeatletter
+\newcommand{\algmargin}{\the\ALG@thistlm}
+\makeatother
+\newlength{\whilewidth}
+\settowidth{\whilewidth}{\algorithmicwhile\ }
+\algdef{SE}[parWHILE]{parWhile}{EndparWhile}[1]
+  {\parbox[t]{\dimexpr\linewidth-\algmargin}{%
+     \hangindent\whilewidth\strut\algorithmicwhile\ #1\ \algorithmicdo\strut}}{\algorithmicend\ \algorithmicwhile}%
+\newlength{\ifwidth}
+\settowidth{\ifwidth}{\algorithmicif\ }
+\algdef{SE}[parIf]{parIf}{EndIf}[1]
+  {\parbox[t]{\dimexpr\linewidth-\algmargin}{%
+     \hangindent\ifwidth\strut\algorithmicif\ #1\ \algorithmicthen\strut}}{\algorithmicend\ \algorithmicif}%
+\algnewcommand{\parState}[1]{\State%
+  \parbox[t]{\dimexpr\linewidth-\algmargin}{\strut #1\strut}}
+\algnewcommand{\parComment}[1]{\Comment{%
+  \parbox[t]{\dimexpr\linewidth-\algmargin}{\strut #1\strut}}}
+
+\def\ALG@noend{f}%
+\algnewcommand\algorithmicpreprocess{\textbf{preprocess}}%
+\algdef{SE}[PREPROCESS]{Preprocess}{EndPreprocess}[1]{\algorithmicpreprocess\ (#1)}{\algorithmicend\ \algorithmicpreprocess}%
+\algnewcommand\algorithmicalgorithm{\textbf{algorithm}}%
+\algdef{SE}[ALGORITHM]{Algorithm}{EndAlgorithm}[2]{\algorithmicalgorithm\ \textproc{#1}\ifthenelse{\equal{#2}{}}{}{(#2)}}{\algorithmicend\ \algorithmicalgorithm}%
+\ifthenelse{\equal{\ALG@noend}{t}}{%
+    \algtext*{EndPreprocess}%
+    \algtext*{EndAlgorithm}%
+}{}%
+
+
+\newcounter{function}
+\makeatletter
+\newenvironment{function}[1][htb]{%
+  \let\c@algorithm\c@function
+  \renewcommand{\ALG@name}{Function}% Update algorithm name
+  \begin{algorithm}[#1]%
+  }{\end{algorithm}
+}
+\makeatother
+\algdef{SE}[DOWHILE]{Do}{doWhile}{\algorithmicdo}[1]{\algorithmicwhile\ #1}%
+
+\newcommand{\T}{\mathcal T}
+
+
+\usepackage{hyperref}
+
+%----------------------- Theorem environments ----------------------------
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conj}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{obs}[theorem]{Observation}
+
+%----------------------- Title -------------------------------------------
+
+\title{Single-mover pair-visibility on a terrain}
+
+\author{}
+
+
+\author{
+  Chawin Aiemvaravutigul\footnote{Email: \texttt{chawin.ai@ku.th}.  Work done while at Department of Computer Engineering,
+  Kasetsart University.}
+  \and 
+  Jittat Fakcharoenphol\footnote{Department of Computer Engineering, Kasetsart University, Bangkok, Thailand.  Email: \texttt{jittat.f@ku.th}.}
+  \and
+  Nattawut Phetmak\footnote{Email: \texttt{nattawut.p@ku.th}.  Work done while at Department of Computer Engineering,
+  Kasetsart University.}
+}
+
+\date{}
+
+%------------------------------ Text -------------------------------------
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Given a polyhedral terrain with $n$ vertices and two points $s$ and $t$
+on it, we study the problem of finding a shortest path on the terrain
+from $t$ to a point that is visible from $s$.  We show that, inside
+each face of the terrain, the problem reduces to a one-dimensional
+minimization on the boundary of the face, which involves only the
+geodesic distances from $t$ along the edges of the face and the
+Euclidean distances to the visible part of the face.  This avoids
+overlaying the visibility region with the shortest path map, whose
+cells have hyperbolic boundaries and may cross the visibility region
+quadratically many times within a single face.  The resulting
+algorithm runs in $O(n^2\log n)$ time; once the visibility map of $s$
+and the shortest path structure from $t$ are computed, the remaining
+work takes $O(n^2 + (n+k)\log n)$ time, where $k$ is the complexity of
+the visibility map.
+\end{abstract}
+
+\section{Introduction}
+
+We are interested in a visibility problem on a terrain, an important
+special case of polyhedral surfaces in three dimensions.  Given a terrain $\T$ with
+$n$ vertices, and two points $s$ and $t$ on the terrain, we want to
+find the shortest distance that a point starting at $t$ has to move on 
+the terrain so that it is visible from $s$.  
+We call this problem a {\em single-mover minimum distance for pair visibility.}
+
+An obvious application to this problem is a robot planning problem
+where one wants a robot to move from $t$ to the line of sight of a
+control center $s$, or to move from $t$ to a location to observe some
+enemy at a fixed point $s$.  
+%We also consider a simple extension where
+%$s$ is the location of a communication tower that can raise above the
+%terrain (i.e., point $s$ can move up parallel to the the y-axis).
+
+One can view this problem as a geometric intersection problem between the
+visibility region $V$ of $s$ and the subdivision $S$ of the terrain by
+the shortest path computation from $t$.  Since on a given face of $\T$,
+the complexities of $V$ and $S$ can both be as large as $n$, a straightforward
+overlay would take time $O(n^2)$ per face, a total of $O(n^3)$ time.
+Moreover, the cells of $S$ are not polygons, as they are bounded by
+hyperbolic arcs.
+This overlay is the approach of Khosravi and
+Ghodsi~\cite{KhosraviG06pointvisible}, who study the related problem of
+finding a shortest path between two given points that sees a given
+viewpoint somewhere along the way.  On non-convex polyhedral surfaces,
+assuming the visibility region is given, the overlay may have
+$\Theta(n^3)$ complexity and their algorithm takes $O(n^3)$ time; the
+same approach solves our problem within the same bound.
+
+\paragraph{Our results.}
+We show that the overlay is unnecessary: within a face $f$, the closest
+visible point can be found from the geodesic distances on the boundary
+of $f$ alone (Lemma~\ref{lemma:boundary}), which turns the problem into
+a one-dimensional minimization along the edges of $f$.
+This gives an algorithm that solves the problem in $O(n^2\log n)$
+time (Theorem~\ref{thm:main}), dominated by the computation of the
+shortest path structure.
+After the visibility map and the shortest path structure have been
+computed, the remaining work takes $O(n^2 + (n+k)\log n)$ time.
+Since $k = O(n^2)$, this improves the $O(n^3)$ bound obtained with the
+approach of Khosravi and Ghodsi to $O(n^2\log n)$ in the worst case,
+and to $O(n^2)$ when $k = O(n^2/\log n)$.
+The reduction only uses the convexity of the faces, so this improvement
+also holds on general polyhedral surfaces when the visibility region is
+given, as in~\cite{KhosraviG06pointvisible}; the terrain assumption is
+needed only to compute the visibility map.
+
+\subsection{Related works}
+\label{sect:related}
+
+Visibility problems are fundamental in computational geometry (see the survey by O'Rourke~\cite{ORourke04vissurvey}).  For 2D problems, visibility structures are fairly well understood.  For example, on a simple polygon visibility graphs can be used to answer visibility queries very efficiently (see, e.g., Chazelle and Guibas~\cite{ChazelleG89visibility} and Chapter 15 in de Berg {\em et al}~\cite{BergCKO08compgeobook}).  
+For global visibility, the watchman route problem~\cite{CHIN198839,Mitchell13,CarlssonJN99} on a polygon is to find the shortest routes from which every point in the polygon is visible from these routes.
+
+\paragraph{Moving to see a point.}
+In the plane, the problem closest to ours is the {\em quickest visibility query} problem studied by Arkin, Efrat, Knauer, Mitchell, Polishchuk, Rote, Schlipf, and Talvitie~\cite{ArkinEKMPRST16quickest}: given a polygonal domain and a fixed start point, preprocess them so that for a query point $q$ one can quickly find a shortest path from the start point to a point that sees $q$.  Such a path ends on a window of the visibility polygon of $q$.  Wang~\cite{Wang17quickest} improved the bounds for polygonal domains with few holes.  The two-mover version, where two points move until they see each other, was introduced by Wynters and Mitchell~\cite{WyntersM93rendezvous} for polygonal domains, minimizing either the sum or the maximum of the two path lengths.  Ahn, Oh, Schlipf, Stehn, and Strash~\cite{AHN2019(quickest_pair_visibility)} call this the {\em quickest pair-visibility problem}; they solve both the min-max and the min-sum variants in linear time in a simple polygon, and show how to preprocess the polygon in $O(n)$ time so that the min-max variant can be answered in $O(\log^2 n)$ time for any two query points.  Oh~\cite{Oh18distancetosight} gave a nearly optimal algorithm for the min-max variant in polygonal domains.  Our work is motivated by these problems.
+
+\paragraph{Visibility-constrained shortest paths on surfaces.}
+Khosravi and Ghodsi~\cite{KhosraviG06pointvisible} (see also~\cite{KhosraviGT00pointvisible}) study the shortest path between two given points $s$ and $t$ that contains at least one point visible from a given viewpoint, on simple polygons, polygonal domains, and polyhedral surfaces.  Their approach partitions the boundary of the visibility region into intervals on which the shortest paths from $s$ and from $t$ have a fixed combinatorial structure, by overlaying this boundary with the shortest path subdivisions.  For non-convex polyhedral surfaces, assuming that the visibility region is given, this overlay may have $\Theta(n^3)$ complexity, and their algorithm runs in $O(n^3)$ time.  The same approach solves our single-mover problem in $O(n^3)$ time.  Our reduction to the boundaries of the faces (Lemma~\ref{lemma:boundary}) avoids the overlay altogether: when the visibility map is given, the remaining computation takes $O(n^2 + (n+k)\log n)$ time, where $k$ is the complexity of the visibility map.  The reduction only uses the convexity of the faces, so it applies to general polyhedral surfaces as well; the terrain assumption is needed only to compute the visibility map efficiently.
+
+\paragraph{Visibility on terrains.}
+Cole and Sharir~\cite{COLE1989(ray_shooting_data_structure)} consider visibility problems on a terrain and present many ray-shooting data structures for terrains.
+
+\section{Preliminaries}
+
+In this section, we give basic definitions.  We review results on
+visibility computation in Subsection~\ref{sect:pre-vis}.  In
+Subsection~\ref{sect:pre-sp-sub}, we describe results on shortest path
+computation and also the resulting subdivision.
+
+We define a {\em polyhedral terrain} $\T$ that is a polyhedral surface in 3D Euclidean space that intersects every vertical line in at most a single point; that is, it is the graph of a function ${z = h(x, y)}$.  The surface of $\T$ consists of a set $F$ of faces, a set $E$ of edges, and a set of $n$ vertices.  A point $p\in\T$ is {\em visible} from a point $s\in\T$ if the segment $\overline{sp}$ does not pass below $\T$, i.e., it intersects no point strictly below the terrain.  The {\em visibility region} $V$ of $s$ is the set of points of $\T$ that are visible from $s$. 
+
+\subsection{Visibility region}
+\label{sect:pre-vis}
+
+An algorithm for removing hidden surface can be used to compute visibility region.  McKenna~\cite{McKenna87(hidden)} and Devai~\cite{Devai86(hidden)} present worst-case $O(n^2)$-time algorithms for the problem.  For terrains viewed from infinity, Reif and Sen~\cite{rs88(hidden_surface_removal)} give an output-sensitive algorithm that runs in time $O((n+k)\log n \log\log n)$, where $n$ is the number of vertices of the terrain and $k$ is the size of the output.  For a terrain viewed from a fixed point above it, Katz, Overmars, and Sharir~\cite{KatzOS92hidden} compute the visibility map in $O((n\alpha(n)+k)\log n)$ time.  Note that in the worst case $k=\Theta(n^2)$.
+
+\subsection{Shortest path subdivisions}
+\label{sect:pre-sp-sub}
+
+% TODO 1. show that polyhedra is non-convex
+%      2. line is not straight, it is a hyperbola
+%      3. proof maxima-monotone of a hyperbola wrt sweeping angle
+%      4. checkout what is a polyline (mention in other papers) ???
+
+Computing shortest paths on 3D polygons has been studied extensively culminating in an algorithm by Mitchell, Mount, and Papadimitriou~\cite{mmp1987(shortest_path)} that runs in $O(n^2\log n)$ time and is based on the ``continuous Dijkstra'' technique, and an $O(n^2)$-time algorithm by Chen and Han~\cite{Chen1996(shortest_path_2)} using a non-Dijkstra approach.  
+
+We recall the structure of shortest paths that these algorithms rely on.  Assume that $\{f_1,\allowbreak e_1,\allowbreak f_2,\allowbreak e_2,\allowbreak f_3,\allowbreak e_3,\allowbreak \ldots,\allowbreak f_m,\allowbreak e_m,\allowbreak f_{m+1}\}$ is a sequence of faces and edges, where $e_i = f_i \cap f_{i+1}$. Let $\varepsilon$ be an edge sequence, that is, a (possibly empty) list of edges $\{e_1,\allowbreak e_2,\allowbreak e_3,\allowbreak \ldots,\allowbreak e_m\}$.  We define the planar unfolding along $\varepsilon$ as the process that rotates $f_1$ around $e_1$ until it is coplanar with $f_2$, then rotates $f_1$ and $f_2$ around $e_2$ until they are coplanar with $f_3$, and so on until all the faces are unfolded into a common plane. If a shortest path $\pi$ passes through the edge sequence $\varepsilon$ and no vertex, then $\pi$ becomes a straight segment when these faces are unfolded.  From~\cite{mmp1987(shortest_path), Chen1996(shortest_path_2)} we know that a shortest path on a (possibly non-convex) polyhedral surface passes through an alternating sequence of vertices and edge sequences.  Therefore we can write a shortest path $\pi$ from $u$ to $v$ as a list $\pi = \{u,\allowbreak \varepsilon_1,\allowbreak x_1,\allowbreak \varepsilon_2,\allowbreak x_2,\allowbreak \ldots,\allowbreak x_{k-1},\allowbreak \varepsilon_k,\allowbreak v\}$.
+
+In this paper we only use the following consequence of these
+algorithms: for every edge $e$ of $\T$, the geodesic distance from $t$
+restricted to $e$ is given by a partition of $e$ into intervals, on
+each of which the distance is the Euclidean distance to a fixed point
+(an unfolded image of $t$ or of a vertex) plus a fixed additive weight.
+The total number of intervals over all edges is $O(n^2)$.  We make this
+precise in Section~\ref{sect:single-mover}.
+
+
+
+% define terrain, visibility, etc
+
+\input{single_mover.tex}
+
+
+%\section{Extensions}
+
+\section*{AI Disclosure}
+During the preparation of this paper, the authors used Claude (Claude Opus 5.5, Anthropic), an AI assistant accessed through Claude Code.
+The assistant found an error in an earlier draft of this work.
+That draft relied on a lemma about the order in which the visibility region meets the cells of the shortest-path subdivision during an angular sweep.
+The assistant gave a counterexample to this lemma, which invalidated the earlier sweep-line algorithm and its running-time analysis.
+It then proposed the reduction to face boundaries (Lemma~\ref{lemma:boundary} and Corollary~\ref{cor:boundary}) and the resulting algorithm, and drafted the text of Section~\ref{sect:single-mover}, including the proofs, the running-time analysis, and Figure~\ref{fig:boundary-reduction}.
+It also revised the abstract, introduction, and preliminaries.
+Finally, it carried out a literature search that identified related work, including the paper of Khosravi and Ghodsi~\cite{KhosraviG06pointvisible}, and drafted the related-work section and bibliography entries.
+The authors also used Gemini Hydrogen (Google), another AI model, to review the paper and check its arguments.
+The authors checked all proofs, claims, and references, and take full responsibility for the content of this paper.
+
+
+%---------------------------- Bibliography -------------------------------
+
+\bibliographystyle{abbrv}
+\bibliography{reference}
+
+\end{document}
